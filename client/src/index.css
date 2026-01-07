@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* 极简主义 + 深灰色调配色方案 */
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #0066cc;
+  --sidebar-primary-foreground: #ffffff;
+  
+  /* 图表颜色 */
+  --chart-1: #0066cc;
+  --chart-2: #00cc66;
+  --chart-3: #ffaa00;
+  --chart-4: #ff3333;
+  --chart-5: #6600cc;
+  
+  /* 间距和圆角 */
+  --radius: 0.5rem;
+  
+  /* 深灰色背景 */
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  
+  /* 卡片样式 */
+  --card: #2d2d2d;
+  --card-foreground: #ffffff;
+  
+  /* 弹出框 */
+  --popover: #2d2d2d;
+  --popover-foreground: #ffffff;
+  
+  /* 次要颜色 */
+  --secondary: #3d3d3d;
+  --secondary-foreground: #ffffff;
+  
+  /* 静音颜色 */
+  --muted: #4d4d4d;
+  --muted-foreground: #b0b0b0;
+  
+  /* 强调色 */
+  --accent: #0066cc;
+  --accent-foreground: #ffffff;
+  
+  /* 破坏性颜色 */
+  --destructive: #ff3333;
+  --destructive-foreground: #ffffff;
+  
+  /* 边框和输入 */
+  --border: #3d3d3d;
+  --input: #2d2d2d;
+  --ring: #0066cc;
+  
+  /* 侧边栏 */
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #0066cc;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3d3d3d;
+  --sidebar-ring: #0066cc;
+}
+
+.dark {
+  /* 深色主题（默认） */
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --sidebar-primary: #0066cc;
+  --sidebar-primary-foreground: #ffffff;
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  --card: #2d2d2d;
+  --card-foreground: #ffffff;
+  --popover: #2d2d2d;
+  --popover-foreground: #ffffff;
+  --secondary: #3d3d3d;
+  --secondary-foreground: #ffffff;
+  --muted: #4d4d4d;
+  --muted-foreground: #b0b0b0;
+  --accent: #0066cc;
+  --accent-foreground: #ffffff;
+  --destructive: #ff3333;
+  --destructive-foreground: #ffffff;
+  --border: #3d3d3d;
+  --input: #2d2d2d;
+  --ring: #0066cc;
+  --chart-1: #0066cc;
+  --chart-2: #00cc66;
+  --chart-3: #ffaa00;
+  --chart-4: #ff3333;
+  --chart-5: #6600cc;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #0066cc;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3d3d3d;
+  --sidebar-ring: #0066cc;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  
+  /* 代码字体 */
+  code, pre {
+    font-family: 'Fira Code', 'Courier New', monospace;
+  }
+  
+  /* 标题字体 */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /**
+   * 自定义容器工具
+   * 设计理念：极简主义 + 深灰色调
+   * - 自动居中内容并添加响应式填充
+   * - 覆盖 Tailwind 的默认容器行为
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+  
+  /* 极简主义卡片样式 */
+  .card-minimal {
+    @apply bg-card text-card-foreground rounded-lg border border-border;
+  }
+  
+  /* 按钮基础样式 */
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply hover:opacity-90 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary text-secondary-foreground rounded-lg font-medium;
+    @apply transition-all duration-200 ease-in-out;
+    @apply hover:opacity-90 active:scale-95;
+  }
+  
+  /* 代码块样式 */
+  .code-block {
+    @apply bg-secondary text-foreground rounded-lg p-4 font-mono text-sm;
+    @apply overflow-x-auto border border-border;
+  }
+  
+  /* 分隔线 */
+  .divider-minimal {
+    @apply border-t border-border;
+  }
+}

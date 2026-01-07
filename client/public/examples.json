@@ -1,0 +1,404 @@
+{
+  "examples": [
+    {
+      "name": "基础布局示例",
+      "description": "演示简单的行列布局和颜色配置",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "children": [
+          {
+            "id": "header",
+            "type": "content",
+            "backgroundColor": "#0066cc",
+            "height": 80,
+            "padding": 16,
+            "content": {
+              "type": "text",
+              "text": "欢迎使用 JSON 动态渲染框架",
+              "fontSize": 28,
+              "fontColor": "#ffffff",
+              "fontWeight": "bold",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "content",
+            "type": "container",
+            "layout": "row",
+            "flex": 1,
+            "gap": 16,
+            "padding": 16,
+            "children": [
+              {
+                "id": "left",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#2d2d2d",
+                "border": {
+                  "width": 1,
+                  "color": "#3d3d3d",
+                  "radius": 8
+                },
+                "content": {
+                  "type": "text",
+                  "text": "左侧内容区域",
+                  "fontSize": 18,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              },
+              {
+                "id": "right",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#2d2d2d",
+                "border": {
+                  "width": 1,
+                  "color": "#3d3d3d",
+                  "radius": 8
+                },
+                "content": {
+                  "type": "text",
+                  "text": "右侧内容区域",
+                  "fontSize": 18,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "三列布局示例",
+      "description": "演示三列响应式布局",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "children": [
+          {
+            "id": "header",
+            "type": "content",
+            "backgroundColor": "#2d2d2d",
+            "height": 60,
+            "padding": 16,
+            "content": {
+              "type": "text",
+              "text": "三列布局示例",
+              "fontSize": 20,
+              "fontColor": "#ffffff",
+              "fontWeight": "bold"
+            }
+          },
+          {
+            "id": "main",
+            "type": "container",
+            "layout": "row",
+            "flex": 1,
+            "gap": 12,
+            "padding": 12,
+            "children": [
+              {
+                "id": "col1",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#0066cc",
+                "border": {
+                  "width": 1,
+                  "color": "#0052a3",
+                  "radius": 6
+                },
+                "content": {
+                  "type": "text",
+                  "text": "列 1",
+                  "fontSize": 16,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              },
+              {
+                "id": "col2",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#00cc66",
+                "border": {
+                  "width": 1,
+                  "color": "#00a352",
+                  "radius": 6
+                },
+                "content": {
+                  "type": "text",
+                  "text": "列 2",
+                  "fontSize": 16,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              },
+              {
+                "id": "col3",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#ffaa00",
+                "border": {
+                  "width": 1,
+                  "color": "#cc8800",
+                  "radius": 6
+                },
+                "content": {
+                  "type": "text",
+                  "text": "列 3",
+                  "fontSize": 16,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "嵌套布局示例",
+      "description": "演示复杂的嵌套布局结构",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "gap": 12,
+        "padding": 12,
+        "children": [
+          {
+            "id": "top",
+            "type": "content",
+            "height": 100,
+            "backgroundColor": "#0066cc",
+            "content": {
+              "type": "text",
+              "text": "顶部区域",
+              "fontSize": 18,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "middle",
+            "type": "container",
+            "layout": "row",
+            "flex": 1,
+            "gap": 12,
+            "children": [
+              {
+                "id": "sidebar",
+                "type": "content",
+                "width": 200,
+                "backgroundColor": "#2d2d2d",
+                "border": {
+                  "width": 1,
+                  "color": "#3d3d3d",
+                  "radius": 6
+                },
+                "content": {
+                  "type": "text",
+                  "text": "侧边栏",
+                  "fontSize": 14,
+                  "fontColor": "#b0b0b0",
+                  "textAlign": "center"
+                }
+              },
+              {
+                "id": "main-content",
+                "type": "container",
+                "layout": "column",
+                "flex": 1,
+                "gap": 12,
+                "children": [
+                  {
+                    "id": "card1",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#00cc66",
+                    "border": {
+                      "width": 1,
+                      "color": "#00a352",
+                      "radius": 6
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "卡片 1",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  },
+                  {
+                    "id": "card2",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#ffaa00",
+                    "border": {
+                      "width": 1,
+                      "color": "#cc8800",
+                      "radius": 6
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "卡片 2",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bottom",
+            "type": "content",
+            "height": 60,
+            "backgroundColor": "#2d2d2d",
+            "border": {
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "底部区域 © 2024",
+              "fontSize": 12,
+              "fontColor": "#b0b0b0",
+              "textAlign": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "响应式网格示例",
+      "description": "演示 2x2 网格布局",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "padding": 16,
+        "gap": 16,
+        "children": [
+          {
+            "id": "grid",
+            "type": "container",
+            "layout": "column",
+            "flex": 1,
+            "gap": 16,
+            "children": [
+              {
+                "id": "row1",
+                "type": "container",
+                "layout": "row",
+                "flex": 1,
+                "gap": 16,
+                "children": [
+                  {
+                    "id": "cell1",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#0066cc",
+                    "border": {
+                      "width": 1,
+                      "color": "#0052a3",
+                      "radius": 8
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "单元格 1",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  },
+                  {
+                    "id": "cell2",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#00cc66",
+                    "border": {
+                      "width": 1,
+                      "color": "#00a352",
+                      "radius": 8
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "单元格 2",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "row2",
+                "type": "container",
+                "layout": "row",
+                "flex": 1,
+                "gap": 16,
+                "children": [
+                  {
+                    "id": "cell3",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#ffaa00",
+                    "border": {
+                      "width": 1,
+                      "color": "#cc8800",
+                      "radius": 8
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "单元格 3",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  },
+                  {
+                    "id": "cell4",
+                    "type": "content",
+                    "flex": 1,
+                    "backgroundColor": "#6600cc",
+                    "border": {
+                      "width": 1,
+                      "color": "#550099",
+                      "radius": 8
+                    },
+                    "content": {
+                      "type": "text",
+                      "text": "单元格 4",
+                      "fontSize": 16,
+                      "fontColor": "#ffffff",
+                      "textAlign": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "examples": [
+    {
+      "name": "背景图片基础示例",
+      "description": "演示如何在容器中使用背景图片",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundImage": {
+          "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop",
+          "fit": "cover",
+          "position": "center",
+          "repeat": "no-repeat"
+        },
+        "children": [
+          {
+            "id": "overlay",
+            "type": "content",
+            "width": "100%",
+            "height": "100%",
+            "backgroundColor": "rgba(0, 0, 0, 0.4)",
+            "content": {
+              "type": "text",
+              "text": "背景图片示例",
+              "fontSize": 48,
+              "fontColor": "#ffffff",
+              "fontWeight": "bold",
+              "textAlign": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "多层背景图片",
+      "description": "演示多个元素使用不同的背景图片",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "gap": 16,
+        "padding": 16,
+        "children": [
+          {
+            "id": "header-section",
+            "type": "content",
+            "height": 300,
+            "backgroundColor": "#000000",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920https://images.unsplash.com/photo-1579546929662-711aa33e6b14?w=1920&h=300&fit=croph=300https://images.unsplash.com/photo-1579546929662-711aa33e6b14?w=1920&h=300&fit=cropfit=crop",
+              "fit": "cover",
+              "position": "center"
+            },
+            "border": {
+              "radius": 8
+            },
+            "content": {
+              "type": "text",
+              "text": "页面头部",
+              "fontSize": 36,
+              "fontColor": "#ffffff",
+              "fontWeight": "bold",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "main-content",
+            "type": "container",
+            "layout": "row",
+            "flex": 1,
+            "gap": 16,
+            "children": [
+              {
+                "id": "left-panel",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#1a1a1a",
+                "backgroundImage": {
+                  "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600https://images.unsplash.com/photo-1557672172-298e090d0f80?w=600&h=600&fit=croph=600https://images.unsplash.com/photo-1557672172-298e090d0f80?w=600&h=600&fit=cropfit=crop",
+                  "fit": "cover",
+                  "position": "center",
+                  "opacity": 0.3
+                },
+                "border": {
+                  "radius": 8,
+                  "width": 1,
+                  "color": "#3d3d3d"
+                },
+                "content": {
+                  "type": "text",
+                  "text": "左侧面板",
+                  "fontSize": 20,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              },
+              {
+                "id": "right-panel",
+                "type": "content",
+                "flex": 1,
+                "backgroundColor": "#1a1a1a",
+                "backgroundImage": {
+                  "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600https://images.unsplash.com/photo-1557672172-298e090d0f80?w=600&h=600&fit=croph=600https://images.unsplash.com/photo-1557672172-298e090d0f80?w=600&h=600&fit=cropfit=crop",
+                  "fit": "cover",
+                  "position": "center",
+                  "opacity": 0.3
+                },
+                "border": {
+                  "radius": 8,
+                  "width": 1,
+                  "color": "#3d3d3d"
+                },
+                "content": {
+                  "type": "text",
+                  "text": "右侧面板",
+                  "fontSize": 20,
+                  "fontColor": "#ffffff",
+                  "textAlign": "center"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "背景图片透明度",
+      "description": "演示如何使用透明度控制背景图片的可见度",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "gap": 16,
+        "padding": 16,
+        "children": [
+          {
+            "id": "opacity-100",
+            "type": "content",
+            "height": 150,
+            "backgroundColor": "#000000",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=300&fit=crop",
+              "fit": "cover",
+              "opacity": 1
+            },
+            "border": {
+              "radius": 8
+            },
+            "content": {
+              "type": "text",
+              "text": "透明度 100%",
+              "fontSize": 18,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "opacity-70",
+            "type": "content",
+            "height": 150,
+            "backgroundColor": "#000000",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=300&fit=crop",
+              "fit": "cover",
+              "opacity": 0.7
+            },
+            "border": {
+              "radius": 8
+            },
+            "content": {
+              "type": "text",
+              "text": "透明度 70%",
+              "fontSize": 18,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "opacity-40",
+            "type": "content",
+            "height": 150,
+            "backgroundColor": "#000000",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=300&fit=crop",
+              "fit": "cover",
+              "opacity": 0.4
+            },
+            "border": {
+              "radius": 8
+            },
+            "content": {
+              "type": "text",
+              "text": "透明度 40%",
+              "fontSize": 18,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "背景图片适配方式",
+      "description": "演示不同的背景图片适配方式（cover、contain、fill）",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "gap": 16,
+        "padding": 16,
+        "children": [
+          {
+            "id": "fit-cover",
+            "type": "content",
+            "height": 250,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop",
+              "fit": "cover",
+              "position": "center"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "fit: cover（填充，可能裁剪）",
+              "fontSize": 16,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "fit-contain",
+            "type": "content",
+            "height": 250,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop",
+              "fit": "contain",
+              "position": "center"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "fit: contain（完整显示，可能留白）",
+              "fontSize": 16,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "fit-fill",
+            "type": "content",
+            "height": 250,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop",
+              "fit": "fill",
+              "position": "center"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "fit: fill（填充容器，可能变形）",
+              "fontSize": 16,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "背景图片重复",
+      "description": "演示背景图片的重复方式",
+      "config": {
+        "id": "root",
+        "type": "container",
+        "layout": "column",
+        "width": "100%",
+        "height": "100vh",
+        "backgroundColor": "#1a1a1a",
+        "gap": 16,
+        "padding": 16,
+        "children": [
+          {
+            "id": "repeat-no",
+            "type": "content",
+            "height": 200,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop",
+              "fit": "auto",
+              "repeat": "no-repeat",
+              "position": "center"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "repeat: no-repeat",
+              "fontSize": 14,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "repeat-x",
+            "type": "content",
+            "height": 200,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop",
+              "fit": "auto",
+              "repeat": "repeat-x",
+              "position": "top center"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "repeat: repeat-x（水平重复）",
+              "fontSize": 14,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          },
+          {
+            "id": "repeat-y",
+            "type": "content",
+            "height": 200,
+            "backgroundColor": "#2d2d2d",
+            "backgroundImage": {
+              "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&fit=crop",
+              "fit": "auto",
+              "repeat": "repeat-y",
+              "position": "center left"
+            },
+            "border": {
+              "radius": 8,
+              "width": 1,
+              "color": "#3d3d3d"
+            },
+            "content": {
+              "type": "text",
+              "text": "repeat: repeat-y（垂直重复）",
+              "fontSize": 14,
+              "fontColor": "#ffffff",
+              "textAlign": "center"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
