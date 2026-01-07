@@ -121,7 +121,7 @@ scale-down: [缩小] → 400x225（保持比例）
 ```json
 {
   "backgroundImage": {
-    "url": "https://example.com/image.jpg",
+    "url": "https://bpic.588ku.com/photo_water_img/24/03/20/5fef267c979336ae9d86e01ee553f1f5.jpg",
     "fit": "cover"
   }
 }
@@ -200,7 +200,7 @@ scale-down: [缩小] → 400x225（保持比例）
 ```json
 {
   "backgroundImage": {
-    "url": "https://example.com/pattern.png",
+    "url": "https://bpic.588ku.com/photo_water_img/24/03/20/5fef267c979336ae9d86e01ee553f1f5.jpg",
     "repeat": "repeat"
   }
 }

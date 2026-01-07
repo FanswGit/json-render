@@ -42,10 +42,10 @@ export default function Viewer() {
         setTimeoutReached(true);
         if (!wsError && isConnected) {
           // 已连接但未收到数据
-          setDisplayError('等待超时：WebSocket 已连接但未收到布局数据。请检查 Java 服务是否发送了 layout 类型的消息，消息格式应为：{"type":"layout","data":{...}}');
+          setDisplayError('请检查服务是否发送了 layout 类型的消息，消息格式应为：{"type":"layout","data":{...}}');
         } else if (!wsError && !isConnected && !isConnecting) {
           // 连接失败
-          setDisplayError('连接失败：无法连接到 WebSocket 服务器 ws://127.0.0.1:9011/ws/debug，请确保 Java 服务已启动');
+          setDisplayError('连接失败：无法连接,请确保推送服务已启动');
         }
       }
     }, 5000); // 5秒超时
