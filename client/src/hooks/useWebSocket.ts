@@ -206,36 +206,36 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
       setError(err instanceof Error ? err.message : '连接失败');
       setIsConnecting(false);
     }
-  }, [url, isConnecting, handleOpen, handleMessage, handleClose, handleError]);
+  }, [url, isConnecting]);
 
-  /**
+ /**
    * 断开连接
    */
-  const disconnect = useCallback(() => {
-    isMountedRef.current = false;
-    
-    if (reconnectTimeoutRef.current) {
-      clearTimeout(reconnectTimeoutRef.current);
+ const disconnect = useCallback(() => {
+  isMountedRef.current = false;
+  
+  if (reconnectTimeoutRef.current) {
+    clearTimeout(reconnectTimeoutRef.current);
+  }
+  if (pingIntervalRef.current) {
+    clearInterval(pingIntervalRef.current);
+  }
+  if (wsRef.current) {
+    try {
+      wsRef.current.removeEventListener('open', handleOpen);
+      wsRef.current.removeEventListener('message', handleMessage);
+      wsRef.current.removeEventListener('close', handleClose);
+      wsRef.current.removeEventListener('error', handleError);
+      wsRef.current.close();
+    } catch (e) {
+      console.warn('[WebSocket] 断开连接时出错:', e);
     }
-    if (pingIntervalRef.current) {
-      clearInterval(pingIntervalRef.current);
-    }
-    if (wsRef.current) {
-      try {
-        wsRef.current.removeEventListener('open', handleOpen);
-        wsRef.current.removeEventListener('message', handleMessage);
-        wsRef.current.removeEventListener('close', handleClose);
-        wsRef.current.removeEventListener('error', handleError);
-        wsRef.current.close();
-      } catch (e) {
-        console.warn('[WebSocket] 断开连接时出错:', e);
-      }
-      wsRef.current = null;
-    }
-    setIsConnected(false);
-    setIsConnecting(false);
-    reconnectCountRef.current = 0;
-  }, [handleOpen, handleMessage, handleClose, handleError]);
+    wsRef.current = null;
+  }
+  setIsConnected(false);
+  setIsConnecting(false);
+  reconnectCountRef.current = 0;
+}, []); // 空的依赖数组
 
   /**
    * 发送消息到服务器
@@ -248,21 +248,23 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
     }
   }, []);
 
-  /**
+ /**
    * 自动连接和清理
    */
-  useEffect(() => {
-    isMountedRef.current = true;
+ useEffect(() => {
+  isMountedRef.current = true;
 
-    if (autoConnect) {
-      connect();
-    }
+  if (autoConnect) {
+    console.log('[WebSocket] 自动连接启动');
+    connect();
+  }
 
-    return () => {
-      isMountedRef.current = false;
-      disconnect();
-    };
-  }, [autoConnect, connect, disconnect]);
+  return () => {
+    console.log('[WebSocket] 清理中...');
+    isMountedRef.current = false;
+    disconnect();
+  };
+}, [autoConnect]);
 
   return {
     layout,

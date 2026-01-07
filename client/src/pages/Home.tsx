@@ -24,7 +24,7 @@ export default function Home() {
     isConnecting,
     error: wsError,
   } = useWebSocket({
-    autoConnect: true,
+    autoConnect: false,
   });
 
   // 本地编辑状态
