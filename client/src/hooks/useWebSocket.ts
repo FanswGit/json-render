@@ -40,12 +40,10 @@ interface UseWebSocketReturn {
  */
 export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketReturn {
   const {
-    url = typeof window !== 'undefined' 
-      ? `${window.location.protocol === 'https:' ? 'wss' : 'ws'}://${window.location.host}/api/ws/layout`
-      : 'ws://localhost:3000/api/ws/layout',
-    autoConnect = true,
+    url = 'ws://127.0.0.1:9011/ws/debug',
+    autoConnect = false,
     reconnectInterval = 3000,
-    maxReconnectAttempts = 5,
+    maxReconnectAttempts = 2, // 减少重连次数，更快显示错误
   } = options;
 
   const [layout, setLayout] = useState<RootLayout | null>(null);
@@ -153,7 +151,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
         }
       }, reconnectInterval);
     } else {
-      setError('连接失败，已达到最大重连次数');
+      setError(`连接失败：已达到最大重连次数 (${maxReconnectAttempts} 次)。无法连接到 ws://127.0.0.1:9011/ws/debug，请确保 Java WebSocket 服务已启动`);
     }
   }, [reconnectInterval, maxReconnectAttempts]);
 
@@ -163,10 +161,11 @@ export function useWebSocket(options: UseWebSocketOptions = {}): UseWebSocketRet
   const handleError = useCallback((event: Event) => {
     if (!isMountedRef.current) return;
 
-    const errorMsg = 'WebSocket 连接失败，请检查网络连接';
+    const errorMsg = `WebSocket 连接失败: 无法连接到 ws://127.0.0.1:9011/ws/debug，请确保 Java 服务已启动并运行在 127.0.0.1:9011`;
     console.error('[WebSocket] 连接错误:', event);
     setError(errorMsg);
     setIsConnecting(false);
+    setIsConnected(false);
   }, []);
 
   /**
